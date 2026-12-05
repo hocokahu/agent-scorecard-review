@@ -362,7 +362,7 @@ body.authed #auth-gate { display: none; }
 
   <div class="bar">
     <button id="tocbtn" type="button" aria-label="Open contents" aria-expanded="false" aria-controls="toc"><span></span><span></span><span></span></button>
-    <span class="t">The Agent Scorecard — Review</span>
+    <span class="t">The Agent Scorecard — Review <b id="draftTag" style="margin-left:6px;padding:1px 8px;border-radius:10px;background:#262d65;color:#fff;font-size:12px"></b></span>
     <span class="count" id="count">0 comments</span>
     <span class="sp"></span>
     <span id="vernote" class="vernote" hidden></span><span id="ver" class="vermenu" hidden></span><span id="sync-status" class="sync-status"></span><span id="auth-user" class="auth-user"></span><button id="chpass">Change password</button><button id="signout">Sign out</button>
@@ -383,6 +383,7 @@ body.authed #auth-gate { display: none; }
 window.ASR_BOOT=function(){
   const LS_KEY=(window.ASR_USER?window.ASR_USER.id+'_':'')+'asr_comments_v40a';
   const DRAFT='v40a';
+  { const t=document.getElementById('draftTag'); if(t){ if(location.protocol==='file:') t.textContent='Version '+DRAFT; else t.remove(); } }
   const DOWN_DEFAULT='This makes no sense, elaborate more with context and background. Make it easier to read, dont assume anything.';
   const content=document.getElementById('content');
   const narrow=()=>window.matchMedia('(max-width:860px)').matches;
